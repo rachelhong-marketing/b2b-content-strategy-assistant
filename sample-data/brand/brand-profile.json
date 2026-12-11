@@ -1,0 +1,111 @@
+{
+  "brand": "Fernhill Software",
+  "note": "Made-up example. Fernhill is a fictional company that sells customer data quality software. The product, buyers, competitors and campaign match the sample in the Campaign Assistant repo.",
+  "domain": "fernhill.example",
+  "audiences": [
+    "Data leader (VP of Data, Head of Data Engineering)",
+    "Analytics leader (Director of Analytics, BI Director)",
+    "Finance leader (CFO, VP Finance)"
+  ],
+  "voice": "Plain, confident, practical. Talk like a smart colleague, not a billboard.",
+  "avoid_words": [
+    "best-in-class",
+    "world-class",
+    "revolutionary",
+    "game-changer",
+    "cutting-edge",
+    "seamless",
+    "synergy",
+    "leverage"
+  ],
+  "themes": {
+    "duplicate records": {
+      "fit": 1.0,
+      "triggers": [
+        "duplicate records",
+        "duplicate contacts",
+        "duplicates",
+        "dedupe",
+        "deduplication"
+      ]
+    },
+    "customer data cleanup": {
+      "fit": 1.0,
+      "triggers": [
+        "data cleanup",
+        "crm cleanup",
+        "clean crm",
+        "messy data",
+        "data hygiene",
+        "customer data"
+      ]
+    },
+    "trusted reporting": {
+      "fit": 0.8,
+      "triggers": [
+        "data quality",
+        "bad data",
+        "reporting accuracy",
+        "trusted data",
+        "single source of truth"
+      ]
+    },
+    "crm migration": {
+      "fit": 0.6,
+      "triggers": [
+        "crm migration",
+        "migrating crm",
+        "data migration"
+      ]
+    },
+    "lead routing": {
+      "fit": 0.4,
+      "triggers": [
+        "lead routing",
+        "lead assignment"
+      ]
+    },
+    "ai data readiness": {
+      "fit": 0.7,
+      "triggers": [
+        "ai data",
+        "ai readiness",
+        "data for ai"
+      ]
+    }
+  },
+  "competitors": [
+    {
+      "name": "clearline",
+      "note": "made-up competitor: Clearline Data, one-time cleanup"
+    },
+    {
+      "name": "datavault",
+      "note": "made-up competitor: Datavault Pro, governance and compliance"
+    }
+  ],
+  "product": "Fernhill Data Quality Platform",
+  "known_acronyms": [
+    "FAQ",
+    "AI",
+    "CFO",
+    "VP",
+    "BI"
+  ],
+  "campaign": {
+    "name": "2026-Q3 Clean Customer Data",
+    "theme": "One customer, one record",
+    "audience": "Data leader",
+    "themes": [
+      "duplicate records",
+      "customer data cleanup",
+      "trusted reporting"
+    ],
+    "pillars": [
+      "Find them: see how many duplicate records you have",
+      "Merge them: one record per customer, without breaking reports",
+      "Keep them out: monitoring so duplicates don't come back"
+    ],
+    "note": "Made-up. Matches the sample core brief in the Campaign Assistant repo. In real use this block comes from your core brief."
+  }
+}
