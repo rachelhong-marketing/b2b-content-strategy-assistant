@@ -5,7 +5,7 @@ description: B2B content strategy from topic to published piece. Finds topics in
 
 # Content Strategy Assistant
 
-Step 3 of the B2B Campaign Lifecycle Toolkit. It comes after the campaign assistant (theme, plan, core brief) and before paid media. You do the thinking and the writing in the brand's voice. The Python tool in this repo does the counting and the checking.
+Step 4 of the B2B Campaign Lifecycle Toolkit. It comes after the campaign assistant (theme, plan, core brief) and before the GEO audit (step 5) and paid media. You do the thinking and the writing in the brand's voice. The Python tool in this repo does the counting and the checking.
 
 ## Funnel stages (spell these out for the user)
 - **Top of funnel (TOFU):** the reader is learning about a problem.
@@ -47,7 +47,7 @@ Step 3 of the B2B Campaign Lifecycle Toolkit. It comes after the campaign assist
 - **guide** `--theme "<theme>"`: a chapter outline from the best-scoring ideas on that theme, in funnel order. Fill each chapter with a short answer first. Ask the user for one original element.
 - **social** `--idea "<text>" --platform linkedin`: a brief with the platform's character limit. Write in a real person's voice; do not invent a source.
 
-For ad and email copy, send the user to the Campaign Assistant (step 2).
+For ad and email copy, send the user to the Campaign Assistant (step 3).
 
 ## Part 3: Measure AI citations (monthly, manual)
 
