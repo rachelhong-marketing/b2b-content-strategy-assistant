@@ -1,6 +1,6 @@
 ---
 name: content-strategy-assistant
-description: B2B content strategy from topic to published piece. Finds topics inside a campaign theme (audience questions, trade news, competitor activity, keyword data), ranks them by funnel stage (top, middle, bottom), turns a chosen idea into a writing brief, helps write the piece in the brand voice, and checks it for answer engine optimization (AEO) and generative engine optimization (GEO) so search features and AI tools can quote and cite it. Use when someone wants blog or ebook topics, a content brainstorm, a competitor content check, SEO gaps, a draft written, or a draft checked for AI search.
+description: B2B content strategy from topic to published piece. Finds topics inside a campaign theme (audience questions, trade news, competitor activity, keyword data), ranks them by funnel stage (top, middle, bottom), turns a chosen idea into a writing brief, helps write the piece in the brand voice, and checks it for answer engine optimization (AEO) and generative engine optimization (GEO) so search features and AI tools can quote and cite it. Use when someone wants blog or ebook topics, a content brainstorm, a competitor content check, SEO gaps, a draft written, a draft checked for AI search, or the email, LinkedIn ad, Google search ad and social copy that promotes a finished piece.
 ---
 
 # Content Strategy Assistant
@@ -47,7 +47,15 @@ Step 3 of the B2B Campaign Toolkit. It comes after the campaign assistant (theme
 - **guide** `--theme "<theme>"`: a chapter outline from the best-scoring ideas on that theme, in funnel order. Fill each chapter with a short answer first. Ask the user for one original element.
 - **social** `--idea "<text>" --platform linkedin`: a brief with the platform's character limit. Write in a real person's voice; do not invent a source.
 
-For ad and email copy, send the user to the Campaign Assistant (step 2).
+### Promote a finished piece (email, ads, social)
+
+Use this after a piece is published or approved, to write the copy that gets it read. Campaign-level ads, landing pages and the campaign email sequence belong to the Campaign Assistant (step 2).
+
+1. `python3 -m contentstrategy promote <asset.md> --brand <brand-profile.json> --url "<page address>" --channels email,linkedin-ad,google-search,social --out-dir output/promo --as-of <today>`. It writes `promo-brief.md` and a blank `promo-copy.csv`.
+2. Read the brief with the user. Ask the questions it leaves open: is the piece gated, which dates, which channels (Google search ads only if keyword data shows demand for the question), and who posts the social copy.
+3. Fill every `[MISSING]` row in `promo-copy.csv`: one piece of text per row, with 2 or 3 variants where the brief allows. Rules: lead with the reader's question or problem, one call to action, the same button words everywhere, and use only the facts in the brief. Never invent a number, a customer or a quotation. No false urgency: the piece has no deadline unless the user gives one.
+4. `python3 -m contentstrategy promo-check output/promo/promo-copy.csv --asset <asset.md> --brand <brand-profile.json>`. Fix every FAIL. Look at every WARN. Show the whole updated copy file after any change.
+5. Tracking links come from the Paid Media Planner's link builder (step 5), one per channel and variant.
 
 ## Part 3: Measure AI citations (monthly, manual)
 

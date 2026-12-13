@@ -513,3 +513,97 @@ Duplicate customer records fell by 52% in one quarter. Month-end reporting took 
         self.assertTrue(any("3000" in m for _, m in self.f.check_social(long, self.brand)))
         avoid = "---\nplatform: linkedin\nauthor: A B, Role\n---\nIs this seamless?\n\nSee https://example.com"
         self.assertTrue(any("seamless" in m for _, m in self.f.check_social(avoid, self.brand)))
+
+
+class Promo(unittest.TestCase):
+    ASSET = DATA / "drafts" / "how-to-spot-duplicate-records.md"
+    BRAND = DATA / "brand" / "brand-profile.json"
+
+    def setUp(self):
+        from contentstrategy import promo
+        self.promo = promo
+        self.asset = self.ASSET.read_text(encoding="utf-8")
+        self.brand = brand.load(self.BRAND)
+
+    def rows(self, *items):
+        return [dict(channel=c, variant="1", field=f, text=t) for c, f, t in items]
+
+    def test_facts_come_from_the_asset(self):
+        a = self.promo.facts(self.asset)
+        self.assertEqual(a["kind"], "article")
+        self.assertTrue(any("1 in 9" in x for x in a["figures"]))
+        self.assertFalse(any("2026 survey" in x and "11 percent" not in x for x in a["figures"]))
+        self.assertIn("https://example.com/matching-guide", a["links"])
+
+    def test_brief_lists_slots_with_limits_and_facts_only(self):
+        t = self.promo.build_brief(self.asset, self.brand, as_of="2026-12-13")
+        self.assertIn("| google-search | headline | 30 characters (hard) | 3 to 15 |", t)
+        self.assertIn("Use only the facts above", t)
+        self.assertIn("[MISSING", t)
+        self.assertIn("An article of about", t)
+
+    def test_brief_respects_the_channels_asked_for(self):
+        t = self.promo.build_brief(self.asset, self.brand, channels=("email",))
+        self.assertNotIn("| google-search |", t)
+        self.assertIn("| email | subject |", t)
+
+    def test_template_has_a_blank_row_per_required_slot(self):
+        rows = self.promo.copy_template(("google-search",))
+        self.assertEqual(sum(1 for r in rows if r["field"] == "headline"), 3)
+        self.assertTrue(all(r["text"] == "[MISSING]" for r in rows))
+
+    def test_sample_copy_passes(self):
+        res = self.promo.check_copy(self.promo.read_copy(DATA / "promo" / "promo-copy-sample.csv"), self.asset, self.brand)
+        self.assertEqual([m for l, m in res if l == "FAIL"], [])
+
+    def test_blank_template_fails_every_slot(self):
+        res = self.promo.check_copy(self.promo.copy_template(), self.asset, self.brand)
+        self.assertTrue(any("still empty" in m for _, m in res))
+
+    def test_an_invented_number_fails(self):
+        res = self.promo.check_copy(self.rows(("email", "subject", "87% of teams have duplicates")), self.asset, self.brand)
+        self.assertTrue(any("'87%' is not in the asset" in m for l, m in res if l == "FAIL"))
+
+    def test_a_number_from_the_asset_passes(self):
+        res = self.promo.check_copy(self.rows(("email", "subject", "1 in 9 contacts had a twin")), self.asset, self.brand)
+        self.assertFalse(any("figure" in m for _, m in res))
+
+    def test_an_invented_quotation_fails(self):
+        res = self.promo.check_copy(self.rows(("social", "body", 'A customer said "we cut our cleanup time in half overnight".')), self.asset, self.brand)
+        self.assertTrue(any("quotation" in m for l, m in res if l == "FAIL"))
+
+    def test_a_quotation_from_the_asset_passes(self):
+        q = "Merge exact matches automatically if you keep a backup"
+        res = self.promo.check_copy(self.rows(("social", "body", f'The advice: "{q}".')), self.asset, self.brand)
+        self.assertFalse(any("quotation" in m for _, m in res))
+
+    def test_hard_limits_fail_and_soft_limits_warn(self):
+        res = self.promo.check_copy(self.rows(("google-search", "headline", "x" * 31), ("email", "subject", "y" * 51)), self.asset, self.brand)
+        self.assertTrue(any(l == "FAIL" and "google-search headline" in m and "limit 30" in m for l, m in res))
+        self.assertTrue(any(l == "WARN" and "email subject" in m and "limit 50" in m for l, m in res))
+
+    def test_avoid_words_overclaims_and_false_urgency(self):
+        res = self.promo.check_copy(self.rows(("email", "body", "A revolutionary guide. Guaranteed results. Last chance! {link}")), self.asset, self.brand)
+        self.assertTrue(any("revolutionary" in m for l, m in res if l == "FAIL"))
+        self.assertTrue(any("promises more" in m for l, m in res if l == "FAIL"))
+        self.assertTrue(any("false urgency" in m for l, m in res if l == "WARN"))
+
+    def test_acronyms_the_asset_defines_are_allowed(self):
+        res = self.promo.check_copy(self.rows(("linkedin-ad", "headline", "Duplicates in your CRM")), self.asset, self.brand)
+        self.assertFalse(any("CRM" in m for _, m in res))
+
+    def test_unknown_channel_field_is_reported(self):
+        res = self.promo.check_copy(self.rows(("tiktok", "caption", "hi")), self.asset, self.brand)
+        self.assertTrue(any("no limit is defined" in m for _, m in res))
+
+    def test_cli_promote_and_check(self):
+        import tempfile as tf
+        with tf.TemporaryDirectory() as d:
+            self.assertEqual(cli.main(["promote", str(self.ASSET), "--brand", str(self.BRAND), "--out-dir", d, "--as-of", "2026-12-13"]), 0)
+            self.assertTrue((Path(d) / "promo-brief.md").exists() and (Path(d) / "promo-copy.csv").exists())
+            self.assertEqual(cli.main(["promo-check", str(Path(d) / "promo-copy.csv"), "--asset", str(self.ASSET), "--brand", str(self.BRAND)]), 1)
+        self.assertEqual(cli.main(["promo-check", str(DATA / "promo" / "promo-copy-sample.csv"), "--asset", str(self.ASSET), "--brand", str(self.BRAND)]), 0)
+
+    def test_case_study_asset_is_recognised(self):
+        fm = {"customer": "Acme"}
+        self.assertEqual(self.promo.asset_kind(fm, "# x\n\n## The results\n\nok"), "case study")

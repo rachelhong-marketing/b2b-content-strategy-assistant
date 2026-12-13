@@ -1,0 +1,14 @@
+channel,field,max_chars,limit_type,min_count,max_count,note
+email,subject,50,recommended,1,3,Longer subject lines get cut off on mobile. Write up to 3 to test
+email,preheader,100,recommended,1,1,Many inboxes show 40 to 100 characters
+email,body,700,recommended,1,1,About 100 words
+email,cta,25,recommended,1,1,One button per email
+linkedin-ad,intro_text,150,recommended,1,3,Text after about 150 characters is cut off on desktop
+linkedin-ad,headline,70,recommended,1,3,Platform maximum is 200
+linkedin-ad,cta,25,recommended,1,1,Match the email button
+google-search,headline,30,hard,3,15,Responsive search ad headline
+google-search,description,90,hard,2,4,Responsive search ad description
+meta-ad,primary_text,125,recommended,1,3,Longer text is cut off with See more
+meta-ad,headline,40,recommended,1,3,Can be cut off on some placements
+social,body,3000,hard,1,3,LinkedIn post. The first line (hook) should be 140 characters or fewer
+social,hook,140,recommended,1,3,First line of the post, shown before See more
