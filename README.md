@@ -4,7 +4,7 @@
 >
 > [1. Position](https://github.com/rachelhong-marketing/b2b-product-marketing-agent) → [2. Plan](https://github.com/rachelhong-marketing/b2b-campaign-assistant) → **3. Content** → [4. Audit](https://github.com/rachelhong-marketing/b2b-geo-audit-kit) → [5. Set up](https://github.com/rachelhong-marketing/b2b-paid-media-planner) → [6. Test](https://github.com/rachelhong-marketing/b2b-campaign-test-planner) → [7. Reach](https://github.com/rachelhong-marketing/b2b-outreach-nurture-agent) → [8. Report](https://github.com/rachelhong-marketing/b2b-campaign-reporting-agent) → [9. Prove](https://github.com/rachelhong-marketing/b2b-pipeline-attribution-tool)
 
-An AI assistant for B2B content strategy and promotion, in five jobs. It finds topics inside your campaign theme (from what your audience asks, what the press covers, what competitors publish and what people search for), ranks them by funnel stage with the evidence next to each one, helps write each piece in your voice, and checks that the piece is built for answer engine optimization (AEO, being quoted as the answer in search) and generative engine optimization (GEO, being cited by AI tools such as ChatGPT and Perplexity). Once a piece is finished, it also writes the brief for the email, LinkedIn and search ad, and social copy that promotes it, and checks that the copy claims nothing the piece does not say. It runs as a Claude Code skill and agent, with a small Python tool (standard library only) that does the counting and the checking.
+An AI assistant for B2B content strategy, in four jobs. It finds topics inside your campaign theme (from what your audience asks, what the press covers, what competitors publish and what people search for), ranks them by funnel stage with the evidence next to each one, helps write each piece in your voice, and checks that the piece is built for answer engine optimization (AEO, being quoted as the answer in search) and generative engine optimization (GEO, being cited by AI tools such as ChatGPT and Perplexity). It runs as a Claude Code skill and agent, with a small Python tool (standard library only) that does the counting and the checking.
 
 All data here is made up. Fernhill Software is a fictional company. It sells the Fernhill Data Quality Platform, which finds and merges duplicate customer records across systems. The same company, product, buyers and competitors appear in the Campaign Assistant and the Product Marketing Agent.
 
@@ -35,8 +35,6 @@ All data here is made up. Fernhill Software is a fictional company. It sells the
 | Case study brief | Outline built from a real customer source file (approved, with permission), with every fact listed and every sentence left for you. The check fails any number not in the source | [Brief](docs/example-case-study-brief.md), [finished example](docs/example-case-study-finished.md) |
 | Long-form guide outline | Chapters taken from your best-scoring ideas on one theme, in funnel order, with evidence for each | [Outline](docs/example-guide-outline.md) |
 | Short social post brief | Opening line, three points, source and call to action, with the platform's character limit | [Brief](docs/example-social-post-brief.md) |
-| Promotion brief and copy file | For a finished piece: the facts the copy may use, a promotion sequence, and a blank copy file for email, LinkedIn ads, Google search ads, Meta ads and social posts, with each limit | [Brief](docs/example-promotion-brief.md), [filled copy](docs/example-promotion-copy.md) |
-| Promotion copy check | Fails any number or quotation that is not in the piece, text over a hard limit, words on your avoid list, overclaims and false urgency | `promo-check` |
 | AI search check | A pass or fail list for a finished blog draft | `aeo-check` |
 | Format check | The same kind of pass or fail list for a case study, guide or social post | `format-check` |
 | Structured data | Ready-to-paste article and FAQ markup | [Schema](docs/example-schema.json) |
@@ -50,9 +48,8 @@ All data here is made up. Fernhill Software is a fictional company. It sells the
 | Case study | Outline and a strict check. Needs a customer source file with the customer's permission and an approver. It never invents a customer, quote or number | You or Claude, from the facts in the source file |
 | Long-form guide or ebook | Chapter outline and a check | You or Claude |
 | Short social post | Brief with the character limit, and a check | You or Claude |
-| Promotion copy (email, LinkedIn and search ads, social) | Brief with the allowed facts, the sequence and every character limit, and a strict check | You or Claude, from the facts in the piece |
 
-The Python tool writes no prose in any format. In Claude Code the skill has Claude fill each `[MISSING]` slot, then run the check. Each draft still needs a person's review. Promotion copy for a content asset is written here. Campaign-level ads, landing pages and the campaign email sequence come from the [Campaign Assistant](https://github.com/rachelhong-marketing/b2b-campaign-assistant).
+The Python tool writes no prose in any format. In Claude Code the skill has Claude fill each `[MISSING]` slot, then run the check. Each draft still needs a person's review. For ad and email copy, use the [Campaign Assistant](https://github.com/rachelhong-marketing/b2b-campaign-assistant).
 
 ## Why this exists
 
@@ -92,8 +89,7 @@ ebook candidates, SEO fixes, competitor activity
 4. aeo-check     FAIL = fix before publishing, WARN = look at it
 5. schema        article and FAQ structured data (JSON-LD) from the finished draft
 6. publish       your site, your process
-7. promote       a brief and a blank copy file for the email, ads and social posts that promote it; fill them; run promo-check
-8. citation-log  each month, test the same buyer questions in ChatGPT, Perplexity, Google AI Overviews, Claude and Microsoft Copilot; log the result; the report counts it
+7. citation-log  each month, test the same buyer questions in ChatGPT, Perplexity, Google AI Overviews, Claude and Microsoft Copilot; log the result; the report counts it
 ```
 
 What `aeo-check` looks at: an opening answer of 20 to 70 words, question headings each followed by a short answer, a FAQ with at least 3 questions, at least 2 outside sources, a list or table, a named author and dates, acronyms spelled out, your words to avoid, one consistent brand name, and no leftover [MISSING] slots.
@@ -125,8 +121,6 @@ python3 -m contentstrategy check output/topic-brief.md --brand sample-data/brand
 python3 -m contentstrategy outline --data sample-data --idea "how to remove duplicate contacts" --out-dir output/drafts
 python3 -m contentstrategy aeo-check sample-data/drafts/how-to-spot-duplicate-records.md --brand sample-data/brand/brand-profile.json
 python3 -m contentstrategy schema sample-data/drafts/how-to-spot-duplicate-records.md --brand sample-data/brand/brand-profile.json
-python3 -m contentstrategy promote sample-data/drafts/how-to-spot-duplicate-records.md --brand sample-data/brand/brand-profile.json --out-dir output/promo
-python3 -m contentstrategy promo-check sample-data/promo/promo-copy-sample.csv --asset sample-data/drafts/how-to-spot-duplicate-records.md --brand sample-data/brand/brand-profile.json
 python3 -m contentstrategy citation-sheet --data sample-data
 python3 -m contentstrategy citation-report --data sample-data
 python3 -m contentstrategy classify "how to choose a data quality platform"
@@ -194,7 +188,6 @@ Weekly command: `python3 -m contentstrategy weekly --data <folder> --out-dir out
 - **Scores are not forecasts.** They help a team decide what to read first.
 - **`collect` is untested against live sites.** It was tested with a stand-in fetcher.
 - **AEO and GEO checks are recommendations, not rules.** See "What this does not promise" above.
-- **Promotion copy only claims what the piece says.** `promo-check` fails any number or quotation that is not in the asset, and warns on false urgency. It cannot tell whether a claim in the piece itself is true.
 - **The tool writes no article text.** It builds the brief and checks the draft. A human (or an AI assistant working in the brand voice) writes it, and a human checks every claim and number.
 - A human still chooses the angle, writes in the brand voice and checks every claim.
 
@@ -205,9 +198,8 @@ Weekly command: `python3 -m contentstrategy weekly --data <folder> --out-dir out
 .claude/agents/content-strategy-assistant.md         the weekly agent
 prompts/weekly-run.md                 schedule prompt
 contentstrategy/                           sources, keywords, funnel, topics, competitors, report, check, collect, weekly,
-                                      outline, aeo, schema, citations, formats, promo
+                                      outline, aeo, schema, citations, formats
 rules/funnel-patterns.csv             funnel stage rules
-rules/promo-limits.csv                character limits for email, ad and social copy
 sample-data/                          made-up brand and campaign, feeds, posts, keyword exports, competitor files,
                                       a finished draft, an AI citation log
 docs/                                 data guide, example brief, example writing brief, example structured data, agent spec
@@ -222,7 +214,7 @@ Nine tools, one per step of a B2B campaign, from positioning to proving pipeline
 |---|---|---|
 | 1. Position | [B2B Product Marketing Agent](https://github.com/rachelhong-marketing/b2b-product-marketing-agent) | Assist the product marketer: draft ideal customer profile hypotheses from deals, target accounts and sales notes, read competitors' public websites for competitive intelligence, and suggest positioning and messaging moves, plus persona guides, pitch deck outlines and messaging pillars backed by approved proof. The product marketer decides. |
 | 2. Plan | [B2B Campaign Assistant](https://github.com/rachelhong-marketing/b2b-campaign-assistant) | Turn the positioning into a campaign theme, write the campaign plan and core brief, then draft execution briefs, keywords, landing page and ad copy, all checked before launch. |
-| 3. Content | **B2B Content Strategy Assistant** (this repo) | Pick content topics inside the campaign theme from audience questions, news, competitors and keyword data, outline and check each piece so search and AI answer tools can quote it, write the email, ad and social copy that promotes it, and log whether AI answers cite you. |
+| 3. Content | **B2B Content Strategy Assistant** (this repo) | Pick content topics inside the campaign theme from audience questions, news, competitors and keyword data, outline and check each piece so search and AI answer tools can quote it, and log whether AI answers cite you. |
 | 4. Audit | [B2B GEO Audit Kit](https://github.com/rachelhong-marketing/b2b-geo-audit-kit) | Check that your pages can be found and quoted by search and AI answer tools, and audit the content strategy for coverage gaps, stale and competing pages and funnel balance. |
 | 5. Set up | [B2B Paid Media Planner](https://github.com/rachelhong-marketing/b2b-paid-media-planner) | Plan channels and retargeting, then build and check tracking links before launch. |
 | 6. Test | [B2B Campaign Test Planner](https://github.com/rachelhong-marketing/b2b-campaign-test-planner) | Plan tests in waves, let the ad platform call the winner, check MQLs, and size tests when volume is small. |

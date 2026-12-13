@@ -7,7 +7,7 @@
 | Input | A private data folder: brand profile (with the campaign block), trade and competitor feeds, community CSV exports, keyword exports, content performance export, `state/`. |
 | Workflow | Collect (optional) → mine → compare with last run → check → short summary. Command: `python3 -m contentstrategy weekly`. |
 | Memory | `state/last-run.json` (theme scores, top ideas, date), `state/chosen-topics.csv` (ideas already picked) and `state/ai-citation-log.csv` (manual AI citation tests). |
-| Output | `<date>-topic-brief.md` (ranked ideas by funnel stage), `<date>-what-changed.md` (what moved since last run, plus the AI citation tally), and on request a writing brief, an `aeo-check` result, structured data, and a promotion brief with a checked copy file for email, ads and social. |
+| Output | `<date>-topic-brief.md` (ranked ideas by funnel stage), `<date>-what-changed.md` (what moved since last run, plus the AI citation tally), and on request a writing brief, an `aeo-check` result and structured data. |
 | Scoring | Seven factors: campaign relevance 25%, past performance 25%, search demand 25%, ranking ease 5%, audience signal 10%, trend and freshness 5%, competitor gap 5%. Missing factors are left out and shown. |
 | Guardrails | Public data only; exports for LinkedIn, Quora, G2; robots.txt obeyed; no invented numbers; nothing published or sent. |
 | Error handling | One failed source never stops the run. Failures are listed at the top of the note. A failed brief writes a "Weekly run failed" note and exits with code 1. |

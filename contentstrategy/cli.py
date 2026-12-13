@@ -105,11 +105,6 @@ def mine(data, out, as_of=None, top=8):
     return ctx["text"], ctx["items"]
 
 
-def aeo_format(res):
-    from . import formats
-    return formats.format_results(res)
-
-
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="contentstrategy", description="Turn audience questions, news, competitor activity and keyword data into ranked content topics by funnel stage.")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -145,17 +140,6 @@ def main(argv=None):
     fc.add_argument("draft")
     fc.add_argument("--brand", required=True)
     fc.add_argument("--source", help="case-study: the customer source file, to check every figure against")
-    pr = sub.add_parser("promote", help="write a promotion brief and a blank copy file for email, ads and social, from a finished asset")
-    pr.add_argument("asset")
-    pr.add_argument("--brand", required=True)
-    pr.add_argument("--channels", default="email,linkedin-ad,google-search,social", help="comma list: email, linkedin-ad, google-search, meta-ad, social")
-    pr.add_argument("--url")
-    pr.add_argument("--out-dir", default="output/promo")
-    pr.add_argument("--as-of")
-    pc = sub.add_parser("promo-check", help="check filled promotion copy against limits, brand words and the asset's own facts")
-    pc.add_argument("copy")
-    pc.add_argument("--asset", required=True)
-    pc.add_argument("--brand", required=True)
     k = sub.add_parser("aeo-check", help="check a draft for answer engine and AI search readiness")
     k.add_argument("draft")
     k.add_argument("--brand", required=True)
@@ -229,23 +213,6 @@ def main(argv=None):
         else:
             res = formats.check_social(txt, b)
         print(formats.format_results(res))
-        return 1 if any(l == "FAIL" for l, _ in res) else 0
-    elif a.cmd == "promote":
-        from . import promo
-        chans = [c.strip() for c in a.channels.split(",") if c.strip()]
-        bad = [c for c in chans if c not in promo.CHANNELS]
-        if bad:
-            ap.error(f"unknown channel: {', '.join(bad)}")
-        b = brandmod.load(a.brand)
-        out = Path(a.out_dir)
-        out.mkdir(parents=True, exist_ok=True)
-        (out / "promo-brief.md").write_text(promo.build_brief(Path(a.asset).read_text(encoding="utf-8"), b, chans, a.url, a.as_of or ""), encoding="utf-8")
-        promo.write_copy(out / "promo-copy.csv", promo.copy_template(chans))
-        print(f"Wrote {out / 'promo-brief.md'} and {out / 'promo-copy.csv'}")
-    elif a.cmd == "promo-check":
-        from . import promo
-        res = promo.check_copy(promo.read_copy(a.copy), Path(a.asset).read_text(encoding="utf-8"), brandmod.load(a.brand))
-        print(aeo_format(res))
         return 1 if any(l == "FAIL" for l, _ in res) else 0
     elif a.cmd == "aeo-check":
         from . import aeo
