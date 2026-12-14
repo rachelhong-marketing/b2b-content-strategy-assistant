@@ -311,7 +311,7 @@ class Campaign(unittest.TestCase):
         ctx = cli.analyze(DATA, top=50)
         off = [x for x in ctx["ideas"] if not x["on_campaign"]]
         self.assertTrue(off)
-        self.assertIn("outside the campaign theme", ctx["text"])
+        self.assertIn("outside the campaign angle", ctx["text"])
         b = brand.load(DATA / "brand" / "brand-profile.json")
         self.assertEqual(set(b["campaign"]["themes"]) - set(b["themes"]), set())
 

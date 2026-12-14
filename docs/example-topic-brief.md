@@ -1,7 +1,7 @@
 # Content topic brief: Fernhill Software
 
 Prepared as of 2026-10-23. Audiences: Data leader (VP of Data, Head of Data Engineering), Analytics leader (Director of Analytics, BI Director), Finance leader (CFO, VP Finance).
-Campaign: 2026-Q3 Clean Customer Data. Theme: One customer, one record. Ideas outside the campaign themes score low on campaign relevance and are labeled.
+Campaign: 2026-Q3 Clean Customer Data. Angle: One customer, one record. Ideas outside the campaign angles score low on campaign relevance and are labeled.
 
 Scores use seven factors: campaign relevance 25%, past performance 25%, search demand 25%, ranking ease 5%, audience signal 10%, trend and freshness 5%, competitor gap 5%. A factor with no data is left out and the others scale up. Each idea lists its parts.
 
@@ -114,11 +114,11 @@ You currently have 5 published piece(s) tagged MOFU in your content inventory.
   - Keyword data: volume 70, difficulty 58, cost per click $11.20 (Semrush), trend unknown (google ads, semrush); stage rule: BOFU (matched a rule)
   - Score parts: campaign 0.60 | performance 0.06 | demand 0.01 | ease 0.36 | audience 0.53 | trend 0.30 | gap 0.00
   - Past performance: same theme, other stages included, 3 pieces
-- **Setup took longer than the demo suggested; support was good**, score 6.9, theme: none yet, outside the campaign theme, suggested format: Case study, ROI calculator or demo page
+- **Setup took longer than the demo suggested; support was good**, score 6.9, theme: none yet, outside the campaign angle, suggested format: Case study, ROI calculator or demo page
   - Evidence: g2 post, engagement 0, 2026-10-18, https://reviews.example/r/3002; stage rule: BOFU (matched a rule)
   - Score parts: campaign 0.00 | performance [MISSING] | demand [MISSING] | ease [MISSING] | audience 0.00 | trend 0.62 | gap 0.00; left out and scaled up: performance, demand, ease
   - Past performance: [MISSING] too few past pieces on this theme
-- **Wish the tool explained its matching rules and pricing more clearly**, score 6.5, theme: none yet, outside the campaign theme, suggested format: Case study, ROI calculator or demo page
+- **Wish the tool explained its matching rules and pricing more clearly**, score 6.5, theme: none yet, outside the campaign angle, suggested format: Case study, ROI calculator or demo page
   - Evidence: g2 post, engagement 0, 2026-10-11, https://reviews.example/r/3001; stage rule: BOFU (matched a rule)
   - Score parts: campaign 0.00 | performance [MISSING] | demand [MISSING] | ease [MISSING] | audience 0.00 | trend 0.58 | gap 0.00; left out and scaled up: performance, demand, ease
   - Past performance: [MISSING] too few past pieces on this theme

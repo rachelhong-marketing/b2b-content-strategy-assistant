@@ -2,7 +2,7 @@
 
 | Part | Decision |
 |---|---|
-| Role | Finds content topics inside the campaign theme and explains the evidence. On request, outlines a chosen idea, drafts in the brand voice from facts the user supplies, and checks the draft for answer engine optimization (AEO) and generative engine optimization (GEO). Never publishes. |
+| Role | Finds content topics inside the campaign angle and explains the evidence. On request, outlines a chosen idea, drafts in the brand voice from facts the user supplies, and checks the draft for answer engine optimization (AEO) and generative engine optimization (GEO). Never publishes. |
 | Tools | Read, Write, Bash (runs `python3 -m contentstrategy`), Glob, Grep. No web login, no posting, no email. |
 | Input | A private data folder: brand profile (with the campaign block), trade and competitor feeds, community CSV exports, keyword exports, content performance export, `state/`. |
 | Workflow | Collect (optional) → mine → compare with last run → check → short summary. Command: `python3 -m contentstrategy weekly`. |

@@ -6,7 +6,7 @@ and the brief lists the missing factor. Scores compare options within one run. T
 WEIGHTS = dict(campaign=0.25, performance=0.25, demand=0.25, ease=0.05, audience=0.10, trend=0.05, gap=0.05)
 LABELS = dict(campaign="Campaign relevance", performance="Past performance", demand="Search demand", ease="Ranking ease",
               audience="Audience signal", trend="Trend and freshness", gap="Competitor gap")
-OFF_CAMPAIGN_FIT = 0.15  # an idea outside the campaign themes keeps at most 15 percent of its brand fit as campaign relevance
+OFF_CAMPAIGN_FIT = 0.15  # an idea outside the campaign angles keeps at most 15 percent of its brand fit as campaign relevance
 
 
 def combine(parts):

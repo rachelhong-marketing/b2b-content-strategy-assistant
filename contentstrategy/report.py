@@ -20,7 +20,7 @@ def _kwline(d):
 
 def idea_lines(x):
     stage_note = x["stage"] + (" (default rule)" if str(x["matched"]).startswith("(default") else " (matched a rule)")
-    off = "" if x.get("on_campaign", True) else ", outside the campaign theme"
+    off = "" if x.get("on_campaign", True) else ", outside the campaign angle"
     head = f"- **{x['text']}**, score {x['score']}, theme: {x['theme'] or 'none yet'}{off}, suggested format: {x['format']}"
     if x["kind"] == "keyword":
         ev = f"  - Keyword data: {_kwline(x['data'])}; stage rule: {stage_note}"
@@ -39,7 +39,7 @@ def idea_lines(x):
 def build(brand, as_of, counts, themetable, by_stage, emerging, comp_new, comp_themes, refresh, inventory_stage, ebooks, gaps):
     L = [f"# Content topic brief: {brand['brand']}", "",
          f"Prepared as of {as_of}. Audiences: {', '.join(brand['audiences'])}.",
-         *( [f"Campaign: {brand['campaign'].get('name', '')}. Theme: {brand['campaign'].get('theme', '')}. Ideas outside the campaign themes score low on campaign relevance and are labeled.", ""] if brand.get("campaign") else [] ),
+         *( [f"Campaign: {brand['campaign'].get('name', '')}. Angle: {brand['campaign'].get('theme', '')}. Ideas outside the campaign angles score low on campaign relevance and are labeled.", ""] if brand.get("campaign") else [] ),
          "Scores use seven factors: " + ", ".join(f"{scoring.LABELS[k].lower()} {round(100 * w)}%" for k, w in scoring.WEIGHTS.items()) + ". A factor with no data is left out and the others scale up. Each idea lists its parts.", "",
          "This is a starting point for a brainstorm, not a decision. Every idea below has its evidence next to it. Scores compare ideas within this run only.", "",
          "## Data used", ""]

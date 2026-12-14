@@ -4,7 +4,7 @@
 >
 > [1. Position](https://github.com/rachelhong-marketing/b2b-product-marketing-agent) → [2. Plan](https://github.com/rachelhong-marketing/b2b-campaign-assistant) → **3. Content** → [4. Audit](https://github.com/rachelhong-marketing/b2b-geo-audit-kit) → [5. Set up](https://github.com/rachelhong-marketing/b2b-paid-media-planner) → [6. Test](https://github.com/rachelhong-marketing/b2b-campaign-test-planner) → [7. Reach](https://github.com/rachelhong-marketing/b2b-outreach-nurture-agent) → [8. Report](https://github.com/rachelhong-marketing/b2b-campaign-reporting-agent) → [9. Prove](https://github.com/rachelhong-marketing/b2b-pipeline-attribution-tool)
 
-An AI assistant for B2B content strategy, in four jobs. It finds topics inside your campaign theme (from what your audience asks, what the press covers, what competitors publish and what people search for), ranks them by funnel stage with the evidence next to each one, helps write each piece in your voice, and checks that the piece is built for answer engine optimization (AEO, being quoted as the answer in search) and generative engine optimization (GEO, being cited by AI tools such as ChatGPT and Perplexity). It runs as a Claude Code skill and agent, with a small Python tool (standard library only) that does the counting and the checking.
+An AI assistant for B2B content strategy, in four jobs. It finds topics inside your campaign angle (from what your audience asks, what the press covers, what competitors publish and what people search for), ranks them by funnel stage with the evidence next to each one, helps write each piece in your voice, and checks that the piece is built for answer engine optimization (AEO, being quoted as the answer in search) and generative engine optimization (GEO, being cited by AI tools such as ChatGPT and Perplexity). It runs as a Claude Code skill and agent, with a small Python tool (standard library only) that does the counting and the checking.
 
 All data here is made up. Fernhill Software is a fictional company. It sells the Fernhill Data Quality Platform, which finds and merges duplicate customer records across systems. The same company, product, buyers and competitors appear in the Campaign Assistant and the Product Marketing Agent.
 
@@ -20,7 +20,7 @@ All data here is made up. Fernhill Software is a fictional company. It sells the
 | Competitor pages | What competitors publish | Their feeds or sitemaps |
 | Keywords | What people search for and how often | Google Keyword Planner, Semrush, Google Trends |
 | Content inventory and performance (optional) | What you have published and how each page did | Your website and analytics |
-| Campaign (optional) | The campaign theme and messages | The [Campaign Assistant](https://github.com/rachelhong-marketing/b2b-campaign-assistant) core brief |
+| Campaign (optional) | The campaign angle and messages | The [Campaign Assistant](https://github.com/rachelhong-marketing/b2b-campaign-assistant) core brief |
 | A finished draft (optional) | A piece you wrote, to check it | You |
 
 ### What you get back
@@ -109,7 +109,7 @@ The three funnel stages: **top of funnel (TOFU)** is learning about a problem, *
 | Keywords | Exports from Google Ads Keyword Planner, Semrush and Google Trends |
 | Content inventory | A CSV of what you have published, with funnel stage. If you give only the performance file, the inventory is built from it |
 | Content performance | A CSV from your analytics: `url, title, stage, publish_date, visits, conversions, promotion_spend, channel`. Use the conversion count that matters at that stage (downloads, leads or MQLs). Optional, but it is a quarter of the score |
-| Campaign (optional) | The campaign theme, audience, messaging pillars and which brand themes it covers, from the [Campaign Assistant](https://github.com/rachelhong-marketing/b2b-campaign-assistant) core brief. It sits in the brand profile under `campaign` |
+| Campaign (optional) | The campaign angle, audience, messaging pillars and which brand themes it covers, from the [Campaign Assistant](https://github.com/rachelhong-marketing/b2b-campaign-assistant) core brief. It sits in the brand profile under `campaign` |
 
 Details and limits for each source are in [docs/data-sources-and-terms.md](docs/data-sources-and-terms.md).
 
@@ -153,7 +153,7 @@ Every topic idea, and every theme in the themes table, gets a score from 0 to 10
 
 | Factor | Weight | What it measures |
 |---|---|---|
-| Campaign relevance | 25% | How closely the idea fits your campaign. On-campaign theme = 0.6, plus up to 0.4 for words shared with the campaign theme or a pillar. Off-campaign ideas keep at most 15% of their brand fit. With no campaign set, it is the theme's brand fit |
+| Campaign relevance | 25% | How closely the idea fits your campaign. On-campaign angle = 0.6, plus up to 0.4 for words shared with the campaign angle or a pillar. Off-campaign ideas keep at most 15% of their brand fit. With no campaign set, it is the theme's brand fit |
 | Past performance | 25% | How your published pieces on this theme did, compared only with your pieces at the same funnel stage. Top of funnel is judged on visits, middle and bottom of funnel on conversions |
 | Search demand | 25% | Monthly searches for the keyword (or, for a question or headline, for the theme's keywords) |
 | Ranking ease | 5% | Lower keyword difficulty scores higher; unknown scores in the middle |
@@ -213,8 +213,8 @@ Nine tools, one per step of a B2B campaign, from positioning to proving pipeline
 | Step | Tool | What it does |
 |---|---|---|
 | 1. Position | [B2B Product Marketing Agent](https://github.com/rachelhong-marketing/b2b-product-marketing-agent) | Assist the product marketer: draft ideal customer profile hypotheses from deals, target accounts and sales notes, read competitors' public websites for competitive intelligence, and suggest positioning and messaging moves, plus persona guides, pitch deck outlines and messaging pillars backed by approved proof. The product marketer decides. |
-| 2. Plan | [B2B Campaign Assistant](https://github.com/rachelhong-marketing/b2b-campaign-assistant) | Turn the positioning into a campaign theme, write the campaign plan and core brief, then draft execution briefs, keywords, landing page and ad copy, all checked before launch. |
-| 3. Content | **B2B Content Strategy Assistant** (this repo) | Pick content topics inside the campaign theme from audience questions, news, competitors and keyword data, outline and check each piece so search and AI answer tools can quote it, and log whether AI answers cite you. |
+| 2. Plan | [B2B Campaign Assistant](https://github.com/rachelhong-marketing/b2b-campaign-assistant) | Turn the positioning into a campaign angle, write the campaign plan and core brief, then draft execution briefs, keywords, landing page and ad copy, all checked before launch. |
+| 3. Content | **B2B Content Strategy Assistant** (this repo) | Pick content topics inside the campaign angle from audience questions, news, competitors and keyword data, outline and check each piece so search and AI answer tools can quote it, and log whether AI answers cite you. |
 | 4. Audit | [B2B GEO Audit Kit](https://github.com/rachelhong-marketing/b2b-geo-audit-kit) | Check that your pages can be found and quoted by search and AI answer tools, and audit the content strategy for coverage gaps, stale and competing pages and funnel balance. |
 | 5. Set up | [B2B Paid Media Planner](https://github.com/rachelhong-marketing/b2b-paid-media-planner) | Forecast budget by channel from past results, plan channels and retargeting, then build and check tracking links before launch. |
 | 6. Test | [B2B Campaign Test Planner](https://github.com/rachelhong-marketing/b2b-campaign-test-planner) | Plan tests in waves, let the ad platform call the winner, check MQLs, and size tests when volume is small. |

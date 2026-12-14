@@ -22,8 +22,8 @@ def _stems(text):
 
 
 def campaign_relevance(theme, text, brand):
-    """0..1. Without a campaign: the theme's brand fit. With one: 0.6 for an on-campaign theme, plus up to 0.4 for words in common
-    with the campaign theme or a pillar. An idea outside the campaign themes keeps at most 15 percent of its brand fit."""
+    """0..1. Without a campaign: the theme's brand fit. With one: 0.6 for an on-campaign angle, plus up to 0.4 for words in common
+    with the campaign angle or a pillar. An idea outside the campaign angles keeps at most 15 percent of its brand fit."""
     fit = brand["themes"].get(theme, {}).get("fit", 0.0) if theme else 0.0
     c = brand.get("campaign")
     if not c:

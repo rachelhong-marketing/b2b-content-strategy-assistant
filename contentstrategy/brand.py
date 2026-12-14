@@ -20,7 +20,7 @@ def load(path):
     if c:
         unknown = [t for t in c.get("themes", []) if t not in b["themes"]]
         if unknown:
-            raise ValueError(f"campaign themes not in the theme list: {', '.join(unknown)}")
+            raise ValueError(f"campaign angles not in the theme list: {', '.join(unknown)}")
         c.setdefault("pillars", [])
         c.setdefault("audience", "")
     return b
