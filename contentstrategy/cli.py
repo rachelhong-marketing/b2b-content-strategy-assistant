@@ -4,7 +4,7 @@ import json
 import sys
 from pathlib import Path
 
-from . import brand as brandmod, check as checkmod, collect, competitors, funnel, keywords, performance, report, sources, topics
+from . import brand as brandmod, check as checkmod, collect, competitors, funnel, keywords, performance, report, scan as scanmod, sources, topics
 from .util import read_csv_rows
 
 
@@ -154,6 +154,12 @@ def main(argv=None):
     cs.add_argument("--max", type=int, default=10)
     cr = sub.add_parser("citation-report", help="summarize the AI citation test log")
     cr.add_argument("--data", required=True)
+    sc = sub.add_parser("scan", help="check a competitor content log and build the competitor content scan report (Word and Markdown)")
+    sc.add_argument("--observations", required=True, help="the CSV of what you logged about competitors' public content")
+    sc.add_argument("--brand", required=True)
+    sc.add_argument("--inventory", help="your content inventory CSV, to compare your coverage")
+    sc.add_argument("--previous", help="the last scan's CSV, to show what is new")
+    sc.add_argument("--out", default="output/competitor-content-scan", help="output path without extension; .docx and .md are written")
     f = sub.add_parser("classify", help="which funnel stage is this?")
     f.add_argument("text")
     g = sub.add_parser("collect", help="download feeds and sitemaps you list (obeys robots.txt)")
@@ -240,6 +246,20 @@ def main(argv=None):
         probs = checkmod.check_brief(Path(a.brief).read_text(encoding="utf-8"), brandmod.load(a.brand))
         print("\n".join(probs) if probs else "Brief OK")
         return 1 if probs else 0
+    elif a.cmd == "scan":
+        b = brandmod.load(a.brand)
+        inv = read_csv_rows(a.inventory) if a.inventory else None
+        prev = scanmod.read(a.previous) if a.previous else None
+        problems, warnings, written = scanmod.build(a.observations, b, a.out, inv, prev)
+        for w in warnings:
+            print("WARN:", w)
+        if problems:
+            print("Fix these in the log, then run it again:")
+            for x in problems:
+                print("FAIL:", x)
+            return 1
+        for w in written:
+            print("Wrote", w)
     elif a.cmd == "classify":
         stage, why = funnel.classify(a.text, funnel.load_rules())
         print(f"{stage}: {funnel.STAGE_NAMES[stage]} ({why})")

@@ -18,6 +18,7 @@ All data here is made up. Fernhill Software is a fictional company. It sells the
 | Audience questions | What your buyers ask online | Reddit, LinkedIn, Quora, G2, exported or pasted as CSV |
 | Industry news | Stories your buyers read | News feeds you list |
 | Competitor pages | What competitors publish | Their feeds or sitemaps |
+| Competitor content log (optional) | A short row for each public item a competitor published: where, headline, a summary in your own words, offer, link | You, or Claude reading public pages in your visible browser |
 | Keywords | What people search for and how often | Google Keyword Planner, Semrush, Google Trends |
 | Content inventory and performance (optional) | What you have published and how each page did | Your website and analytics |
 | Campaign (optional) | The campaign angle and messages | The [Campaign Assistant](https://github.com/rachelhong-marketing/b2b-campaign-assistant) core brief |
@@ -39,6 +40,7 @@ All data here is made up. Fernhill Software is a fictional company. It sells the
 | Format check | The same kind of pass or fail list for a case study, guide or social post | `format-check` |
 | Structured data | Ready-to-paste article and FAQ markup | [Schema](docs/example-schema.json) |
 | Citation report | A monthly count of whether AI tools quote you, from your manual test log | `citation-report` |
+| Competitor content scan | A Word report on what competitors publish: themes, formats, offers, funnel stage, what is new, and where you could stand out | [Example](docs/example-competitor-content-scan.md), `scan` |
 
 ### What it writes, and what it doesn't
 
@@ -50,6 +52,22 @@ All data here is made up. Fernhill Software is a fictional company. It sells the
 | Short social post | Brief with the character limit, and a check | You or Claude |
 
 The Python tool writes no prose in any format. In Claude Code the skill has Claude fill each `[MISSING]` slot, then run the check. Each draft still needs a person's review. For ad and email copy, use the [Campaign Assistant](https://github.com/rachelhong-marketing/b2b-campaign-assistant).
+
+## Competitor content scan
+
+A report on what your competitors are publishing, from their public websites, blogs, resource libraries, YouTube channels and social pages. You (or Claude, working in your own visible browser) log each item in a CSV. The tool checks the log, counts it, and writes a Word report with a Markdown copy.
+
+```bash
+python3 -m contentstrategy scan --observations sample-data/competitors/content-log.csv --brand sample-data/brand/brand-profile.json --inventory sample-data/content/content-inventory.csv --previous sample-data/competitors/content-log-previous.csv --out output/competitor-content-scan
+```
+
+The report shows, for each competitor: where they publish, which of your themes they write about, how they package it (blog, report, webinar, calculator), what they offer (demo, report, case study) and whether it needs a form, and where they aim in the funnel. With a previous log it lists what is new. It ends with questions for your team: themes competitors cover where you have few pieces, themes none of them cover, and funnel stages they leave thin. Example: [Word report](docs/example-competitor-content-scan.docx), [Markdown copy](docs/example-competitor-content-scan.md).
+
+With Claude Code, ask: "Scan what our competitors published this month and build the report" ([skill](.claude/skills/competitor-content-scan/SKILL.md)). It browses public pages only, in your visible window, a few pages at a time, and stops at any login, CAPTCHA or warning.
+
+**How it keeps you safe.** The log takes a short headline and a summary in your own words (300 characters at most). The check fails anything longer, so full articles are never copied. It never logs in or gets past a form. Websites can limit automated visits in their terms, and LinkedIn bans it, so read each site's terms and keep the volume low.
+
+**What it does not tell you.** Spend, traffic, rankings and results are not public, so the report counts what competitors publish, never what works for them. The log is what was seen on the day, not everything they published. Offer types and funnel stages come from editable rules in `rules/offer-types.csv` and `rules/funnel-patterns.csv`.
 
 ## Why this exists
 
@@ -195,15 +213,17 @@ Weekly command: `python3 -m contentstrategy weekly --data <folder> --out-dir out
 
 ```
 .claude/skills/content-strategy/SKILL.md   the skill
+.claude/skills/competitor-content-scan/SKILL.md   the competitor content scan skill
 .claude/agents/content-strategy-assistant.md         the weekly agent
 prompts/weekly-run.md                 schedule prompt
-contentstrategy/                           sources, keywords, funnel, topics, competitors, report, check, collect, weekly,
+contentstrategy/                           sources, keywords, funnel, topics, competitors, scan, report, check, collect, weekly,
                                       outline, aeo, schema, citations, formats
 rules/funnel-patterns.csv             funnel stage rules
+rules/offer-types.csv                 offer types (demo, report, case study...) for the competitor scan
 sample-data/                          made-up brand and campaign, feeds, posts, keyword exports, competitor files,
                                       a finished draft, an AI citation log
 docs/                                 data guide, example brief, example writing brief, example structured data, agent spec
-tests/                                55 tests
+tests/                                65 tests
 ```
 
 ## The B2B Campaign Toolkit

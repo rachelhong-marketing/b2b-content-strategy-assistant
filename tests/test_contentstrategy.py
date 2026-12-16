@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from contentstrategy import brand, check, collect, competitors, funnel, keywords, report, sources, topics, cli
+from contentstrategy import brand, check, collect, competitors, funnel, keywords, report, scan, sources, topics, cli
 from contentstrategy.util import to_number, parse_date
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -513,3 +513,86 @@ Duplicate customer records fell by 52% in one quarter. Month-end reporting took 
         self.assertTrue(any("3000" in m for _, m in self.f.check_social(long, self.brand)))
         avoid = "---\nplatform: linkedin\nauthor: A B, Role\n---\nIs this seamless?\n\nSee https://example.com"
         self.assertTrue(any("seamless" in m for _, m in self.f.check_social(avoid, self.brand)))
+
+
+class CompetitorScan(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.brand = brand.load(DATA / "brand" / "brand-profile.json")
+        cls.rows = scan.read(DATA / "competitors" / "content-log.csv")
+        cls.offers = scan.load_offer_rules()
+        cls.rules = funnel.load_rules()
+
+    def test_sample_log_has_no_problems(self):
+        problems, warnings = scan.check(self.rows, self.brand)
+        self.assertEqual(problems, [])
+
+    def test_check_catches_the_mistakes_a_person_makes(self):
+        bad = [dict(self.rows[0], channel="tiktok", date_seen="last week", url="clearline.example/x", summary="x" * 400, headline="h" * 250, gated="maybe")]
+        problems = " ".join(scan.check(bad, self.brand)[0])
+        for word in ("channel 'tiktok'", "not a date", "must start with http", "summary is over", "headline is over", "gated must be"):
+            self.assertIn(word, problems)
+
+    def test_missing_column_and_empty_log(self):
+        self.assertIn("missing the column", scan.check([{"competitor": "a"}], self.brand)[0][0])
+        self.assertIn("no rows", scan.check([], self.brand)[0][0])
+
+    def test_duplicate_and_unknown_competitor_are_warnings_not_failures(self):
+        rows = self.rows + [dict(self.rows[0]), dict(self.rows[0], competitor="Newco", url="https://newco.example/a", headline="a")]
+        problems, warnings = scan.check(rows, self.brand)
+        self.assertEqual(problems, [])
+        self.assertTrue(any("duplicate" in w for w in warnings) and any("not in the brand profile" in w for w in warnings))
+
+    def test_offer_types(self):
+        t = lambda **kw: scan.offer_type(kw, self.offers)
+        self.assertEqual(t(offer="Download the report", cta="Get the report", headline="x"), ("Report or guide", True))
+        self.assertEqual(t(cta="Request a quote", headline="x"), ("Demo or sales call", False))
+        self.assertEqual(t(headline="How Brightway cut duplicates by 80%"), ("Case study", False))
+        self.assertEqual(t(headline="Governance for AI", format="Webinar"), ("Webinar or event", True))
+        self.assertEqual(t(headline="A plain blog post", format="Blog post"), ("No offer seen", False))
+
+    def test_a_theme_logged_by_hand_is_kept_and_the_best_match_wins(self):
+        rows = scan.enrich([dict(self.rows[0], theme="my own label")], self.brand, self.rules, self.offers)
+        self.assertEqual(rows[0]["theme"], "my own label")
+        ai = [r for r in scan.enrich(self.rows, self.brand, self.rules, self.offers) if r["headline"].startswith("Clean data for AI")][0]
+        self.assertEqual(ai["theme"], "ai data readiness")
+
+    def test_report_counts_and_flags(self):
+        rows = scan.enrich(self.rows, self.brand, self.rules, self.offers)
+        inv = scan.read(DATA / "content" / "content-inventory.csv")
+        prev = scan.read(DATA / "competitors" / "content-log-previous.csv")
+        a = scan.analyze(rows, self.brand, inv, prev)
+        self.assertEqual(a["total"], 18)
+        self.assertEqual(sum(a["themes"].values()), 18)
+        self.assertEqual(len(a["new_items"]), 3)
+        self.assertIn("ai data readiness", a["covered_but_thin"])
+        self.assertIn("lead routing", a["no_competitor_item"])
+        self.assertEqual(scan.analyze(rows, self.brand)["covered_but_thin"], [])
+
+    def test_build_writes_a_valid_word_file_with_links(self):
+        import zipfile
+        from xml.etree import ElementTree as ET
+        with tempfile.TemporaryDirectory() as tmp:
+            problems, warnings, written = scan.build(DATA / "competitors" / "content-log.csv", self.brand, Path(tmp) / "scan")
+            self.assertEqual(problems, [])
+            self.assertEqual(sorted(p.suffix for p in written), [".docx", ".md"])
+            z = zipfile.ZipFile(Path(tmp) / "scan.docx")
+            ET.fromstring(z.read("word/document.xml"))
+            ET.fromstring(z.read("word/_rels/document.xml.rels"))
+            self.assertIn("https://clearline.example/blog/cleanup-does-not-last", z.read("word/_rels/document.xml.rels").decode())
+            md = (Path(tmp) / "scan.md").read_text()
+            self.assertIn("What this scan does not tell you", md)
+            self.assertIn("Spend, traffic, rankings and results", md)
+
+    def test_build_stops_on_problems_and_writes_nothing(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = Path(tmp) / "bad.csv"
+            bad.write_text("date_seen,competitor,channel,headline,url\n2026-12-14,Clearline,tiktok,Hi,https://x.example\n")
+            problems, _, written = scan.build(bad, self.brand, Path(tmp) / "scan")
+            self.assertTrue(problems)
+            self.assertEqual(written, [])
+            self.assertFalse((Path(tmp) / "scan.docx").exists())
+
+    def test_sample_log_is_made_up(self):
+        for r in self.rows:
+            self.assertTrue(".example/" in r["url"])

@@ -6,6 +6,7 @@ Check each site's terms yourself before you collect anything. The notes below sa
 |---|---|---|---|
 | Trade publications (for example advertising and marketing news sites) | Their public feeds (RSS or Atom) | Headline, date, link, a short summary | Many articles are behind paywalls. The tool never reads full text. |
 | Competitor websites | Their feeds or sitemaps | Page title (or a title guessed from the address), date, link | Compared with the last run to show what is new. Public information only. |
+| Competitor content (websites, YouTube, social pages) | You, or Claude in your own visible browser, log public items into a CSV | Short headline, a summary in your own words, link, offer, date | Read slowly, a few pages at a time, never logged in. Social sites such as LinkedIn restrict automated viewing, so paste from them or read at very low volume after checking their terms. The log refuses long headlines and summaries so full text is never copied. |
 | Reddit | Export or paste posts and questions into a CSV | Title, short excerpt, date, link, an engagement number you trust | Reddit has an official programme with its own terms. |
 | LinkedIn, Quora, G2 | You export or paste into a CSV | Same columns | These sites generally restrict automated collection, so the tool never reaches them. |
 | Google Ads Keyword Planner | Export the keyword ideas as CSV | Monthly searches, competition, top-of-page bid | Volumes can be ranges such as "1K - 10K". The lower end is used. |

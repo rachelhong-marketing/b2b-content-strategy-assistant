@@ -12,6 +12,9 @@ Step 3 of the B2B Campaign Toolkit. It comes after the campaign assistant (theme
 - **Middle of funnel (MOFU):** the reader is comparing options or approaches.
 - **Bottom of funnel (BOFU):** the reader is close to choosing and needs proof or a next step.
 
+## Competitor content scan
+To see what competitors are publishing and get a report, use the `competitor-content-scan` skill (`.claude/skills/competitor-content-scan/SKILL.md`). It logs public competitor content, then `python3 -m contentstrategy scan` builds a Word report.
+
 ## Part 1: Find topics
 
 1. **Read the brand profile** (`sample-data/brand/brand-profile.json` is the template). Fill the `campaign` block from the campaign assistant's core brief (name, theme, audience, pillars, which themes it covers). If there is no campaign yet, say so and suggest running step 2 first; the tool still works without one. If the user has brand material, help draft the profile and show it for approval.
